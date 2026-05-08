@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Time Series Forecasting</title>
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Predictive <span>Forecasting</span></h1>
+            <p>Advanced state-wise sales forecasting powered by Machine Learning.</p>
+        </header>
+
+        <section class="control-panel glass-panel fade-in">
+            <div class="input-group">
+                <label for="state-select">Select a US State</label>
+                <div class="custom-select">
+                    <select id="state-select">
+                        <option value="" disabled selected>Choose a state...</option>
+                        <!-- States will be populated dynamically -->
+                    </select>
+                </div>
+            </div>
+            <button id="forecast-btn" class="primary-btn">Generate Forecast</button>
+        </section>
+
+        <section id="loading-state" class="hidden">
+            <div class="spinner"></div>
+            <p>Querying Machine Learning Engine...</p>
+        </section>
+
+        <section id="error-state" class="glass-panel error-panel hidden">
+            <h3 id="error-title">Error</h3>
+            <p id="error-msg"></p>
+        </section>
+
+        <section id="results-dashboard" class="dashboard hidden">
+            <div class="stats-row">
+                <div class="stat-card glass-panel">
+                    <h3>Winning Model</h3>
+                    <p id="best-model-display" class="highlight-text">--</p>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Forecast Horizon</h3>
+                    <p class="highlight-text">8 Weeks</p>
+                </div>
+            </div>
+
+            <div class="chart-container glass-panel">
+                <canvas id="forecastChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
